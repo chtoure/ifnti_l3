@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes/eleves</title>
+</head>
+<body>
+    
+    <div class="parent">
+        <h1 style="color: teal; text-align: center;">Listes Des Enseignants</h1>
+        <div class="enf">
+            <a href="{% url 'notes:add_enseignant'%}">
+                <button>Ajouter Enseignant</button>
+            </a>
+        </div> <br><br>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prenom</th>
+                    <th>Sexe</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        {% for enseignant in enseignants %}
+            <tr>
+                <td> {{ enseignant.id }} </td>
+                <td> {{ enseignant.nom }} </td>
+                <td> {{ enseignant.prenom }} </td>
+                <td> {{ enseignant.sexe }} </td>
+                <td> {{ enseignant.date }} </td>
+                <td>
+                   
+                    <div class="enf">
+                        <a href="{% url 'notes:update_enseignant' enseignant.id %}">
+                            <button>Modifier</button>
+                        </a>
+                    </div>
+                    
+                </td>
+            </tr> 
+        {% endfor %}
+        </table>
+
+    </div>
+
+
+
+</body>
+
+<style>
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .parent{
+        padding: 2rem;
+    }
+
+    thead{
+        background-color: teal;
+        color: white;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th{
+        padding: 10px;
+    }
+
+    td{
+        text-align: center;
+        padding: 10px;
+    }
+</style>
+</html>

@@ -1,0 +1,90 @@
+{% extends "foundation/base.html" %}
+
+{% block base_body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes/eleves</title>
+</head>
+<body>
+    
+    <div class="parent">
+        <h1 style="color: teal; text-align: center;">Listes Des Matieres</h1>
+        
+        <ul class="vertical menu accordion-menu" data-accordion-menu>
+            <li>
+              <a href="#">VOIR TOUS LES UEs</a>
+              <ul class="menu vertical nested">
+                {% for matiere in matieres  %}
+                  <li><a href="">{{ matiere.id }}  {{ matiere.nom }}  {{ matiere.enseignant}}</a></li>
+                {% endfor %}
+              </ul>
+            </li>
+        </ul>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom Matiere</th>
+                    <th>Enseignant</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        {% for matiere in matieres %}
+            <tr>
+                <td> {{ matiere.id }} </td>
+                <td> {{ matiere.nom }} </td>
+                <td> {{ matiere.enseignant}}</td>
+                <td>
+                    <a href="{% url 'notes:matiere' matiere.id %}">
+                        <button>Details</button>
+                    </a>
+                    
+                </td>
+            </tr> 
+        {% endfor %}
+        </table>
+
+    </div>
+
+
+
+</body>
+
+<style>
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .parent{
+        padding: 2rem;
+    }
+
+    thead{
+        background-color: teal;
+        color: white;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th{
+        padding: 10px;
+    }
+
+    td{
+        text-align: center;
+        padding: 10px;
+    }
+</style>
+</html>
+
+{% endblock base_body %}

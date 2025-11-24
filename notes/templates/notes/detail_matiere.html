@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details Eleve</title>
+</head>
+<body>
+    <h1 style="text-align: center;">Information De Matiere  <em style="color: teal;">{{matiere.nom}}</em> </h1>
+    <li>ID: {{matiere.id}} </li>
+    <li>Enseignant: {{matiere.enseignant}} </li>
+    <hr/>
+    <div class="parent">
+        <h3 style="text-align: center;">Listes Des Eleves Qui Ont Suivis <em style="color: teal;">{{matiere.nom}}</em></h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prenom</th>
+                    <th>Sexe</th>
+                    <th>Date</th>
+                    <th>Niveau</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        {% for eleve in eleves %}
+            <tr>
+                <td> {{ eleve.id }} </td>
+                <td> {{ eleve.nom }} </td>
+                <td> {{ eleve.prenom }} </td>
+                <td> {{ eleve.sexe }} </td>
+                <td> {{ eleve.date }} </td>
+                <td> {{ eleve.niveau.nom }} </td>
+                <td>
+                    <a href="{% url 'notes:note_add' matiere.id eleve.id %}">
+                        <button>Ajouter Note</button>
+                    </a>
+                </td>
+            </tr> 
+        {% endfor %}
+        </table>
+
+    </div>
+   
+    
+
+</body>
+
+<style>
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .parent{
+        padding: 2rem;
+    }
+
+    thead{
+        background-color: teal;
+        color: white;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th{
+        padding: 10px;
+    }
+
+    td{
+        text-align: center;
+        padding: 10px;
+    }
+</style>
+
+</html>

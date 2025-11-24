@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details Eleve</title>
+</head>
+<body>
+    <h1 style="text-align: center;">Information Du Niveau  <em style="color: teal;">{{niveau.nom}}</em> </h1>
+    <hr/>
+    <div class="parent">
+        <h3 style="text-align: center;">Listes Des Matieres Qui Sont Enseignées En Niveau <em style="color: teal;">{{matiere.nom}}</em></h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom Matiere</th>
+                    <th>Enseignant</th>
+                </tr>
+            </thead>
+        {% for matiere in matieres %}
+            <tr>
+                <td> {{ matiere.id }} </td>
+                <td> {{ matiere.nom }} </td>
+                <td> {{ matiere.enseignant}}</td>
+            </tr> 
+        {% endfor %}
+        </table>
+
+    </div>
+</body>
+
+<style>
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .parent{
+        padding: 2rem;
+    }
+
+    thead{
+        background-color: teal;
+        color: white;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th{
+        padding: 10px;
+    }
+
+    td{
+        text-align: center;
+        padding: 10px;
+    }
+</style>
+
+</html>

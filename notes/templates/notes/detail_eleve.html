@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details Eleve</title>
+</head>
+<body>
+    <h1 style="text-align: center;">Information De L'Eleve  <em style="color: teal;">{{eleve.nom}} {{eleve.prenom}}</em> </h1>
+    <li>ID: {{eleve.id}} </li>
+    <li>Sexe: {{eleve.sexe}} </li>
+    <li>Date: {{eleve.date}} </li>
+    <li>Niveau: {{eleve.niveau.nom}} </li>
+    <hr/>
+    <div class="parent">
+        <h3 style="text-align: center;">Listes Des Matieres Suivis Par <em style="color: teal;">{{eleve.nom}} {{eleve.prenom}}</em></h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom Matiere</th>
+                    <th>Enseignant</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        {% for matiere in matieres %}
+            <tr>
+                <td> {{ matiere.id }} </td>
+                <td> {{ matiere.nom }} </td>
+                <td> {{ matiere.enseignant}}</td>
+                <td>
+                    <a href="{% url 'notes:add_note' eleve.id matiere.id %}">
+                        <button>Ajouter Note</button>
+                    </a>
+                </td>
+            </tr> 
+        {% endfor %}
+        </table>
+
+    </div>
+   
+    <hr>
+   
+    <div class="parent">
+        <h3 style="text-align: center;">Listes Des Notes De L'Eleve <em style="color: teal;">{{eleve.nom}} {{eleve.prenom}}</em></h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Note</th>
+                    <th>Matiere</th>
+                    <th>Enseignant</th>
+                </tr>
+            </thead>
+        {% for note in notes %}
+            <tr>
+                <td> {{ note.valeur }} </td>
+                <td> {{ note.matiere.nom }} </td>
+                <td> {{ note.matiere.enseignant}}</td>
+            </tr> 
+        {% endfor %}
+        </table>
+
+    </div>
+    
+
+</body>
+
+<style>
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .parent{
+        padding: 2rem;
+    }
+
+    thead{
+        background-color: teal;
+        color: white;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th{
+        padding: 10px;
+    }
+
+    td{
+        text-align: center;
+        padding: 10px;
+    }
+</style>
+
+</html>

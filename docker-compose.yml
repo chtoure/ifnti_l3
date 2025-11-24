@@ -1,0 +1,21 @@
+services:
+#il s'agit d'un service qui contient l'APP (c'est pourquoi on lui donne l'image)
+  gesco:
+    image: new_scolar
+    build:
+      # Ici le context c'est le chemin du dockerfile
+      context: .
+      # Prend le nom du dockerfile
+      dockerfile: Dockerfile
+    command: bash -c "python3 manage.py makemigrations && python3 manage.py migrate && python3 manage.py runserver"
+    # Veut dire que le service gesco depend du service postgres_db
+    depends_on:
+      - postgres_db
+  # il s'agit d'un sevice qui contient la base de donnée de notre APP
+  postgres_db:
+    image: postgres
+    container_name: postgres_cont
+    environment:
+      - POSTGRES_DB=gestion_ecole
+      - POSTGRES_USER=toure
+      - POSTGRES_PASSWORD=toure

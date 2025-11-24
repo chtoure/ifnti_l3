@@ -1,0 +1,20 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter Note</title>
+</head>
+<body>
+    <h1 style="text-align: center;color: teal;"> Enregistrement D'un Enseignant </h1>
+
+    <form action="{% url 'notes:add_enseignant' %}" method="post">
+        {% csrf_token %}
+        {{ FormEnseignant.as_p }}
+        <button>Enregistrer</button>
+    </form>
+</body>
+
+</html>

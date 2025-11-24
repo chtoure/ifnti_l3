@@ -1,0 +1,7 @@
+django
+django-zurb-foundation-rtl
+djangorestframework
+Jinja2
+latex
+psycopg2-binary
+gunicorn

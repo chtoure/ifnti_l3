@@ -1,0 +1,107 @@
+{% extends "foundation/base.html" %}
+
+{% block base_body %}
+{% load static %}
+
+<head>
+  <title>{% block title %}Site IFNTI{% endblock title %}</title>
+</head>
+
+<div class="top-bar">
+    <div class="top-bar-left">
+      <ul class="dropdown menu" data-dropdown-menu>
+        <li class="menu-text">Site Notes</li>
+        <li><a href="{% url 'notes:eleves'%}">Liste des étudiants</a></li>
+        <li><a href="{% url 'notes:matieres'%}">Liste des UEs</a></li>
+      </ul>
+    </div>
+    <div class="top-bar-right">
+      <ul class="menu">
+        <li><input type="search" placeholder="Search"></li>
+        <li><button type="button" class="button">Search</button></li>
+      </ul>
+    </div>
+</div>
+
+<ul class="dropdown menu" data-dropdown-menu>
+    <li>
+      <a href="">Etudiants</a>
+      <ul class="menu">
+        <li><a href="{% url 'notes:eleves'%}">Liste</a></li>
+        <li>
+            <a href="">Détail</a>
+            <ul class="menu">
+                {% for eleve in eleves %}
+                 <li><a href="{% url 'notes:eleve' eleve.id  %}">{{ eleve.nom }} {{ eleve.prenom }}</a></li>
+                {% endfor %}
+            </ul>
+        </li>
+      </ul>
+    </li>
+    <li>
+        <a href="">UEs</a>
+        <ul class="menu">
+            <li><a href="{% url 'notes:matieres'%}">Liste</a></li>
+            <li>
+                <a href="">Détail</a>
+                <ul class="menu">
+                    {% for matiere in matieres %}
+                        <li><a href="{% url 'notes:matiere' matiere.id %}">{{ matiere.nom }}</a></li>
+                    {% endfor %}
+                </ul>
+            </li>
+        </ul>
+    </li>
+    <li>
+        <a href="">Niveaux</a>
+        <ul class="menu">
+            {% for niveau in niveaux %}
+                <li><a href="{% url 'notes:niveau' niveau.id  %}"> {{niveau.nom}} </a></li>
+            {% endfor %}
+        </ul>
+    </li>
+  </ul>
+
+
+
+<div class="row">
+  <div class="columns small-2"></div>
+  <div class="columns small-10 ">
+    <div class="columns small-2"></div>
+    <div class="columns small-2"></div>
+    <div class="columns small-2"></div>
+    <div class="columns small-4"></div>
+  </div>
+</div>
+
+<div class="columns small-up-1 medium-up-3 large-up-4">
+  <div class="columns"> 
+    <p>Bloc 1</p>
+    <img src="{% static 'notes/images/logo.png' %}" alt="">
+  </div>
+  <div class="columns">
+    <p>Bloc 2</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+      Sint asperiores amet fugiat, voluptas voluptatem autem at consequatur provident architecto deleniti magnam? 
+      Sequi enim quam magni quo doloremque ad eos autem?
+    </p>
+  </div>
+  <div class="columns">
+    <p>Bloc 3</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+      Sint asperiores amet fugiat, voluptas voluptatem autem at consequatur provident architecto deleniti magnam? 
+      Sequi enim quam magni quo doloremque ad eos autem?
+    </p>
+  </div>
+  <div class="columns">
+    <p>Bloc 4</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+      Sint asperiores amet fugiat, voluptas voluptatem autem at consequatur provident architecto deleniti magnam? 
+      Sequi enim quam magni quo doloremque ad eos autem?
+    </p>
+  </div>
+</div>
+
+
+
+{% endblock base_body %}
