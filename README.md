@@ -1,240 +1,235 @@
-# 🎓 Academic Management System — Système de Gestion Académique & Notes (IFNTI)
+# 🎓 Système de Gestion Scolaire & Génération d'États (IFNTI)
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Django](https://img.shields.io/badge/Django-4.2_LTS-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Security](https://img.shields.io/badge/Access_Control-RBAC_Strict-critical?style=for-the-badge)]()
-[![System](https://img.shields.io/badge/Norme-LMD_Compliant-blue?style=for-the-badge)]()
+[![Django](https://img.shields.io/badge/Django-4.x-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Django REST Framework](https://img.shields.io/badge/DRF-API_REST-red?style=for-the-badge&logo=django&logoColor=white)](https://www.django-rest-framework.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Docker](https://img.shields.io/badge/Docker-Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![LaTeX](https://img.shields.io/badge/PDF_Engine-LaTeX_%2B_Jinja2-008080?style=for-the-badge&logo=latex&logoColor=white)](https://www.latex-project.org/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-> **Application web centralisée de gestion des parcours académiques, des évaluations et de calcul automatique des moyennes pondérées**, conçue et développée pour l'**Institut de Formation aux Normes et Technologies de l'Informatique (IFNTI)**. Ce système remplace les flux de saisie manuelle sur tableurs par un moteur robuste garantissant l'intégrité des notes, le respect des coefficients et un contrôle d'accès strict par profil.
+> **Application web complète de scolarité, de gestion des notes et de génération dynamique de documents académiques officiels (PDF compilés en LaTeX)**, développée pour l'**Institut de Formation aux Normes et Technologies de l'Informatique (IFNTI)**. Ce système combine une interface web Django, une API REST (DRF), une persistance PostgreSQL conteneurisée avec Docker et un moteur de rendu LaTeX pour l'édition des listes et relevés.
 
 ---
 
 ## 📌 Sommaire
 
-- [Contexte & Problématique](#-contexte--problématique)
-- [Fonctionnalités Clés](#-fonctionnalités-clés)
-- [Contrôle d'Accès & Matrice des Droits (RBAC)](#-contrôle-daccès--matrice-des-droits-rbac)
-- [Moteur de Calcul des Moyennes & Logique LMD](#-moteur-de-calcul-des-moyennes--logique-lmd)
-- [Modèle de Données & Schéma Relationnel](#-modèle-de-données--schéma-relationnel)
-- [Structure du Projet Django](#-structure-du-projet-django)
-- [Installation & Démarrage Local](#-installation--démarrage-local)
-- [Auteur & Références](#-auteur--références)
+- [Vue d'Ensemble & Contexte](#-vue-densemble--contexte)
+- [Fonctionnalités Clés & Réalisations](#-fonctionnalités-clés--réalisations)
+- [Architecture & Modélisation des Données](#-architecture--modélisation-des-données)
+- [Moteur d'Édition PDF via LaTeX](#-moteur-dédition-pdf-via-latex)
+- [Conteneurisation Docker & Déploiement](#-conteneurisation-docker--déploiement)
+- [API REST (DRF)](#-api-rest-drf)
+- [Structure Réelle du Dépôt](#-structure-réelle-du-dépôt)
+- [Installation & Démarrage Rapide](#-installation--démarrage-rapide)
+- [Auteur](#-auteur)
 
 ---
 
-## 🏛️ Contexte & Problématique
+## 🏛️ Vue d'Ensemble & Contexte
 
-L'**IFNTI** (Institut de Formation aux Normes et Technologies de l'Informatique, Sokodé — Togo) est un établissement d'enseignement supérieur formant des informaticiens de haut niveau selon le système Licence-Master-Doctorat (LMD).
-
-### Les Défis Identifiés
-Avant l'implémentation de la solution, la gestion des notes reposait sur des fichiers Excel décentralisés, soulevant plusieurs risques majeurs :
-- ⚠️ **Erreurs humaines de calcul :** Formules de pondération altérées, mauvaise prise en compte des coefficients et des crédits d'évaluation.
-- 🔓 **Failles d'intégrité :** Absence de traçabilité sur qui modifie une note et absence de verrouillage après délibération du jury.
-- ⏳ **Lenteur administrative :** Délais importants pour compiler les moyennes semestrielles et éditer les bulletins officiels.
-
-### La Solution Développée
-Une plateforme sécurisée sous **Django / PostgreSQL** permettant aux enseignants de saisir leurs notes dans un cadre délimité, automatisant l'intégralité des calculs de moyennes et délivrant instantanément les procès-verbaux (PV) et relevés de notes.
+Dans le cadre du projet académique mené pour l'**IFNTI** (Sokodé, Togo), l'enjeu était de remplacer le traitement manuel des listes d'étudiants et des notes par une application sécurisée, capable :
+1. D'automatiser la création et le suivi des **élèves**, des **enseignants**, des **matières** et des **niveaux d'études**.
+2. De **générer automatiquement un identifiant unique (matricule)** selon des règles métier strictes.
+3. De garantir la saisie et le contrôle des notes (bornées entre 0.0 et 20.0).
+4. D'éditer des listes et états officiels impeccablement mis en page au format **PDF haute fidélité via un moteur de templating LaTeX**.
 
 ---
 
-## ✨ Fonctionnalités Clés
+## ✨ Fonctionnalités Clés & Réalisations
 
-### 1. 🧮 Moteur de Calcul Automatisé des Notes
-- **Calcul instantané des moyennes de matière :** Prise en compte paramétrable des devoirs continus (30% ou 40%) et des examens finaux (60% ou 70%).
-- **Pondération par Unité d'Enseignement (UE) :** Calcul de la moyenne générale semestrielle pondérée par les coefficients et crédits ECTS / LMD.
-- **Gestion des sessions de rattrapage :** Remplacement automatique de la note initiale si la note de rattrapage est supérieure, selon les règles délibérées.
-- **Règles de validation & Décision :** Attribution automatique des statuts (*Validé*, *Validé par compensation*, *Ajourné*) et des mentions (*Passable*, *Assez Bien*, *Bien*, *Très Bien*).
+### 1. 🆔 Algorithme de Génération Automatique des Matricules
+Le système intègre dans le modèle `Eleve` une méthode métier `generer_matricule()` qui compose automatiquement l'identifiant unique à partir de l'état civil :
+- 2 premières lettres du **Nom** (en majuscules)
+- 2 premières lettres du **Prénom** (en majuscules)
+- Code **Sexe** (`M` / `F`)
+- 2 derniers chiffres de l'**année de naissance**  
+*Exemple :* `TOURE Chabane`, Homme né en 2002 $\rightarrow$ Matricule : `TOCHM02`.
 
-### 2. 🔐 Sécurité & Étanchéité des Rôles
-- Authentification renforcée sous Django avec modèle utilisateur personnalisé (`CustomUser`).
-- **Verrouillage post-délibération :** Clôture des saisies par l'administration, rendant les notes non modifiables une fois validées par le jury.
-- Journal d'audit : Enregistrement de l'auteur et de la date de chaque création ou modification de note.
+### 2. 📚 Association Automatisée des Matières par Niveau
+À la création d'un élève rattaché à un `Niveau` (ex. Licence 1, Licence 2), le système injecte automatiquement l'ensemble des matières associées au programme grâce à la relation `ManyToManyField` et à la surcharge de la méthode `save()`.
 
-### 3. 📄 Édition des Bulletins & Exports
-- **Relevés de notes officiels :** Génération de bulletins structurés affichant les notes par UE, coefficients, rangs de classe et décisions du jury.
-- **Export des Procès-Verbaux (PV) :** Extraction tabulaire (CSV / Excel) pour les commissions pédagogiques.
+### 3. 📝 Saisie et Contrôle des Notes
+- Validation stricte des notes au niveau ORM (`MinValueValidator(0.0)`, `MaxValueValidator(20.0)`).
+- Formulaires ergonomiques de saisie et de mise à jour des notes par élève et par matière.
 
----
+### 4. 📄 Génération Dynamique d'États PDF (Moteur LaTeX)
+Intégration d'un module dédié (`Templating_ifnti`) couplé à Jinja2 et au compilateur LaTeX :
+- **Listes d'élèves globales :** Génération instantanée du fichier `liste_eleves.pdf`.
+- **Listes d'élèves par niveau :** Filtrage et extraction instantanée par promotion.
+- **Feuilles de notes par matière :** Production de fiches d'émargement et d'évaluation avec tableau structuré.
 
-## 🛡️ Contrôle d'Accès & Matrice des Droits (RBAC)
-
-Le système implémente un contrôle d'accès granulaire fondé sur les rôles :
-
-| Fonctionnalité / Périmètre | Direction des Études (Admin) | Enseignant / Professeur | Étudiant / Délégué |
-| :--- | :---: | :---: | :---: |
-| Configuration des promotions, filières et semestres | ✅ Création / Édition | ❌ Aucun accès | ❌ Aucun accès |
-| Affectation des matières et coefficients | ✅ Gestion totale | 👁️ Consultation | ❌ Aucun accès |
-| Saisie et modification des notes | ✅ Saisie & Déverrouillage | ✅ Uniquement ses matières | ❌ Lecture seule après publication |
-| Lancement du calcul des moyennes globales | ✅ Exécution manuelle/auto | ❌ Aucun accès | ❌ Aucun accès |
-| Clôture semestrielle (Gel des notes) | ✅ Pouvoir exclusif | ❌ Verrouillé | ❌ Aucun accès |
-| Consultation du relevé de notes personnel | ✅ Tous les relevés | 👁️ Notes de sa classe | 👁️ Ses propres notes uniquement |
+### 5. 🔌 API REST Intégrée (Django REST Framework)
+L'application `api_note` fournit des endpoints JSON sérialisés (`serializers.py`, `views.py`) pour exposer les données scolaires aux clients externes ou applications mobiles.
 
 ---
 
-## ⚙️ Moteur de Calcul des Moyennes & Logique LMD
+## 📐 Architecture & Modélisation des Données
 
-La formule de calcul automatisée repose sur les principes académiques normalisés :
-
-1. **Moyenne d'un Module / Matière ($M_m$) :**
-   $$M_m = (\text{Note CC} \times 0.40) + (\text{Note Examen} \times 0.60)$$
-
-2. **Moyenne de l'Unité d'Enseignement ($M_{UE}$) :**
-   $$M_{UE} = \frac{\sum (M_m \times \text{Coeff}_m)}{\sum \text{Coeff}_m}$$
-
-3. **Moyenne Générale Semestrielle ($MGS$) :**
-   $$MGS = \frac{\sum (M_{UE} \times \text{Crédits}_{UE})}{\sum \text{Crédits}_{UE}}$$
-
-> [!NOTE]
-> Le système applique automatiquement la règle de **compensation intra-UE** si la moyenne de l'UE est supérieure ou égale à 10/20 et qu'aucune note éliminatoire n'a été enregistrée.
-
----
-
-## 📐 Modèle de Données & Schéma Relationnel
+Le modèle de données repose sur l'héritage de classes pour factoriser les données d'état civil :
 
 ```mermaid
 erDiagram
-    UTILISATEUR ||--o| ENSEIGNANT : "est"
-    UTILISATEUR ||--o| ETUDIANT : "est"
-    PROMOTION ||--|{ ETUDIANT : "inscrit"
-    PROMOTION ||--|{ UNITE_ENSEIGNEMENT : "programme"
-    UNITE_ENSEIGNEMENT ||--|{ MATIERE : "contient"
-    ENSEIGNANT ||--o{ MATIERE : "enseigne"
-    ETUDIANT ||--o{ EVALUATION : "obtient"
-    MATIERE ||--|{ EVALUATION : "porte sur"
+    PERSONNE ||--|| ELEVE : "hérite de"
+    PERSONNE ||--|| ENSEIGNANT : "hérite de"
+    NIVEAU ||--o{ ELEVE : "regroupe"
+    NIVEAU }o--o{ MATIERE : "contient"
+    ELEVE }o--o{ MATIERE : "suit"
+    ENSEIGNANT ||--o{ MATIERE : "dispense"
+    ELEVE ||--o{ NOTE : "reçoit"
+    MATIERE ||--o{ NOTE : "concerne"
 
-    PROMOTION {
-        int id PK
-        string nom "ex: Licence 2 Informatique"
-        int anneeAcademique "2024-2025"
+    PERSONNE {
+        string nom
+        string prenom
+        string sexe "M / F"
+        date date_naissance
+        string contact
     }
 
-    UNITE_ENSEIGNEMENT {
-        int id PK
-        string code "ex: UE-INF301"
-        string libelle "Génie Logiciel & BDD"
-        int credits "Crédits ECTS"
+    ELEVE {
+        bigint id PK
+        string matricule UK "Généré auto"
+        int niveau_id FK
     }
 
     MATIERE {
         int id PK
-        string libelle "ex: Python / Django"
-        float coefficient "ex: 3.0"
-        int enseignant_id FK
+        string nom
     }
 
-    EVALUATION {
+    NOTE {
         int id PK
-        int etudiant_id FK
+        float valeur "Entre 0.0 et 20.0"
+        int eleve_id FK
         int matiere_id FK
-        string type "CONTROLE_CONTINU | EXAMEN | RATTRAPAGE"
-        float note "Valeur / 20"
-        datetime date_saisie
     }
 ```
 
 ---
 
-## 📂 Structure du Projet Django
+## 🖨️ Moteur d'Édition PDF via LaTeX
 
-L'application respecte les conventions architecturales Django en séparant le domaine métier en applications modulaires :
+Pour garantir une mise en page d'une précision typographique conforme aux exigences académiques, le projet n'utilise pas de simples convertisseurs HTML-to-PDF, mais compile directement des gabarits **LaTeX (`.tex`)** :
+
+```text
+[Données Django ORM] ──> [Gabarit .tex (Jinja2)] ──> [Compilateur LaTeX (pdflatex)] ──> [Flux FileResponse (PDF)]
+```
+
+* **Templates gérés :**
+  - `ifnti/liste_eleves.tex` : Tableau d'émargement et fiches administratives.
+  - `ifnti/liste_eleves_notes.tex` : Grille officielle des notes par matière.
+
+---
+
+## 🐳 Conteneurisation Docker & Déploiement
+
+Le projet est livré avec un environnement conteneurisé prêt pour la production via **Docker** et **Docker Compose** :
+
+- **Service Web (`gesco`) :** Image basée sur Python / Gunicorn, gérant les migrations et l'exécution de l'application Django.
+- **Service Base de Données (`postgres_db`) :** Conteneur PostgreSQL (`gestion_ecole`) avec persistance des données.
+
+```yaml
+services:
+  gesco:
+    build: .
+    command: bash -c "python3 manage.py makemigrations && python3 manage.py migrate && python3 manage.py runserver 0.0.0.0:8000"
+    depends_on:
+      - postgres_db
+    ports:
+      - "8000:8000"
+
+  postgres_db:
+    image: postgres
+    container_name: postgres_cont
+    environment:
+      - POSTGRES_DB=gestion_ecole
+      - POSTGRES_USER=toure
+      - POSTGRES_PASSWORD=toure
+```
+
+---
+
+## 📂 Structure Réelle du Dépôt
 
 ```text
 gestion_ecole/
-├── manage.py
-├── core/                           # Configuration principale du projet
-│   ├── settings.py                 # Configuration BDD PostgreSQL, Auth & Middleware
-│   ├── urls.py                     # Routeur principal
-│   └── wsgi.py
-├── accounts/                       # Gestion des utilisateurs et de l'authentification
-│   ├── models.py                   # CustomUser (Rôles : Admin, Enseignant, Étudiant)
-│   ├── forms.py                    # Formulaires de connexion et sécurisation
-│   └── views.py                    # Contrôleurs de session
-├── academics/                      # Gestion de la scolarité et du cursus LMD
-│   ├── models.py                   # Promotion, Filiere, UniteEnseignement, Matiere
-│   └── views.py                    # Gestion des maquettes pédagogiques
-├── evaluations/                    # Moteur des notes et calcul des moyennes
-│   ├── models.py                   # Evaluation, Note, Bulletin, Deliberation
-│   ├── services.py                 # Logique métier pure (calculs de moyennes, pondérations)
-│   ├── views.py                    # Écrans de saisie professeurs et vues étudiants
-│   └── export.py                   # Génération des relevés et bulletins PDF/Excel
-└── templates/                      # Vues HTML (Bootstrap / Tailwind CSS)
-    ├── base.html
-    ├── accounts/
-    └── evaluations/
+├── docker-compose.yml              # Orchestration multi-conteneurs (App + PostgreSQL)
+├── Dockerfile                      # Image applicative Python / Django
+├── requirements.txt                # Dépendances (Django, DRF, Jinja2, psycopg2, latex)
+├── manage.py                       # Point d'entrée Django
+├── ifnti/                          # Gabarits LaTeX (.tex) pour les états scolaires
+│   ├── liste_eleves.tex
+│   └── liste_eleves_notes.tex
+├── Templating_ifnti/               # Contrôleur d'injection Jinja2 & compilation LaTeX
+│   ├── controlleur.py
+│   └── Controlleur_note.py
+├── notes/                          # Application principale (Scolarité & Notes)
+│   ├── models/                     # Modèles modulaires (Eleve, Enseignant, Matiere, Note)
+│   ├── views/                      # Vues spécialisées (eleve, enseignant, note, etats)
+│   ├── forms/                      # Formulaires de saisie Django
+│   └── urls.py                     # Routes web (/eleves/, /add_notes/, /readpdf/)
+└── api_note/                       # API REST Django REST Framework
+    ├── serializers.py              # Sérialisation des modèles
+    ├── views.py                    # Vues d'API (JSON endpoints)
+    └── urls.py                     # Routes d'API
 ```
 
 ---
 
-## 🚀 Installation & Démarrage Local
+## 🚀 Installation & Démarrage Rapide
 
-### Prérequis
-- **Python** 3.10 ou supérieur
-- **PostgreSQL** 14 ou supérieur (en local ou conteneurisé)
-- **Git**
+### Option A : Démarrage avec Docker (Recommandé)
 
-### Étapes d'installation
-
-1. **Cloner le dépôt :**
+1. **Cloner le projet :**
    ```bash
    git clone https://github.com/chtoure/gestion_ecole.git
    cd gestion_ecole
    ```
 
-2. **Créer et activer un environnement virtuel :**
+2. **Lancer la pile complète (App + BDD PostgreSQL) :**
    ```bash
-   # Sur Windows (PowerShell) :
-   python -m venv env
-   .\env\Scripts\Activate.ps1
+   docker-compose up --build
+   ```
+   L'application est directement accessible sur `http://localhost:8000`.
 
-   # Sur Linux / macOS :
-   python3 -m venv env
+---
+
+### Option B : Installation Locale
+
+1. **Créer un environnement virtuel :**
+   ```bash
+   python -m venv env
+   # Windows :
+   .\env\Scripts\activate
+   # Linux/macOS :
    source env/bin/activate
    ```
 
-3. **Installer les dépendances :**
+2. **Installer les dépendances :**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Configurer les variables d'environnement :**
-   Créez un fichier `.env` à la racine du projet inspiré de l'exemple ci-dessous :
-   ```env
-   SECRET_KEY="votre_cle_secrete_django_pour_le_dev"
-   DEBUG=True
-   DB_NAME=gestion_ecole_db
-   DB_USER=postgres
-   DB_PASSWORD=postgres
-   DB_HOST=localhost
-   DB_PORT=5432
-   ```
+3. **Prérequis système pour LaTeX (pour les exports PDF) :**
+   - Ubuntu/Debian : `sudo apt-get install texlive-latex-base texlive-latex-extra`
+   - Windows : Installer [MiKTeX](https://miktex.org/) ou TeX Live.
 
-5. **Exécuter les migrations de base de données :**
+4. **Lancer les migrations et le serveur :**
    ```bash
    python manage.py makemigrations
    python manage.py migrate
-   ```
-
-6. **Créer un compte administrateur :**
-   ```bash
-   python manage.py createsuperuser
-   ```
-
-7. **Lancer le serveur de développement :**
-   ```bash
    python manage.py runserver
    ```
-   L'application est accessible sur : `http://127.0.0.1:8000/`.
 
 ---
 
-## 👨‍💻 Auteur & Références
+## 👨‍💻 Auteur
 
 **Chabane TOURE**  
 *Développeur Full-Stack | Ingénieur Logiciel*  
 - **GitHub :** [@chtoure](https://github.com/chtoure)  
-- **Projet :** [github.com/chtoure/gestion_ecole](https://github.com/chtoure/gestion_ecole)
+- **Dépôt :** [github.com/chtoure/gestion_ecole](https://github.com/chtoure/gestion_ecole)
 
 ---
-*Projet académique et technique développé pour l'Institut de Formation aux Normes et Technologies de l'Informatique (IFNTI) — Janvier à Mars 2025.*
+*Développé pour l'Institut de Formation aux Normes et Technologies de l'Informatique (IFNTI).*
